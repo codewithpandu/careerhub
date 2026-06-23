@@ -1,7 +1,54 @@
 import JobCarousel from "@/components/job-carousel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ArrowRight, Search } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Briefcase,
+  Search,
+  Shield,
+  Target,
+  Zap,
+} from "lucide-react";
+
+const features = [
+  {
+    title: "Pencarian Cerdas",
+    description:
+      "Algoritma canggih untuk menemukan pekerjaan yang sempurna sesuai dengan skill dan preferensi Anda",
+    icon: <Search />,
+  },
+  {
+    title: "Lowongan Terbaru",
+    description:
+      "Akses ribuan lowongan kerja terbaru dari perusahaan-perusahaan terkemuka di seluruh Indonesia",
+    icon: <Briefcase />,
+  },
+  {
+    title: "Proses Cepat",
+    description:
+      "Lamaran langsung tanpa proses yang rumit. Hubungi recruiter dalam hitungan menit",
+    icon: <Zap />,
+  },
+  {
+    title: "Aman & Terpercaya",
+    description:
+      "Privasi data Anda adalah prioritas kami. Sistem keamanan berlapis untuk melindungi informasi Anda",
+    icon: <Shield />,
+  },
+  {
+    title: "Verifikasi Perusahaan",
+    description:
+      "Semua perusahaan telah diverifikasi untuk memastikan Anda melamar ke tempat yang terpercaya",
+    icon: <Award />,
+  },
+  {
+    title: "Career Development",
+    description:
+      "Akses materi pembelajaran dan workshop untuk mengembangkan karir Anda lebih jauh",
+    icon: <Target />,
+  },
+];
 
 export default function Home() {
   return (
@@ -33,7 +80,7 @@ export default function Home() {
         <JobCarousel />
       </section>
 
-      <section>
+      <section className="pb-24">
         <div className="container px-4 ">
           <div className="text-center space-y-4">
             <h2 className="font-bold text-3xl">
@@ -47,34 +94,22 @@ export default function Home() {
           </div>
 
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <Card className="border-2 group hover:border-my-primary">
-              <CardHeader className="space-y-4">
-                <span className="bg-my-primary/20 text-my-primary w-fit p-4 rounded-2xl group-hover:bg-my-primary/40">
-                  <Search className="size-9" />
-                </span>
-                <h3 className="text-2xl font-bold">Pencarian Cerdas</h3>
-              </CardHeader>
-              <CardContent>
-                <p className="text-lg">
-                  Algoritma canggih untuk menemukan pekerjaan yang sempurna
-                  sesuai dengan skill dan preferensi Anda
-                </p>
-              </CardContent>
-            </Card>
-            <Card className="border-2 group hover:border-my-primary">
-              <CardHeader className="space-y-4">
-                <span className="bg-my-primary/20 text-my-primary w-fit p-4 rounded-2xl group-hover:bg-my-primary/40">
-                  <Search className="size-9" />
-                </span>
-                <h3 className="text-2xl font-bold">Pencarian Cerdas</h3>
-              </CardHeader>
-              <CardContent>
-                <p className="text-lg">
-                  Algoritma canggih untuk menemukan pekerjaan yang sempurna
-                  sesuai dengan skill dan preferensi Anda
-                </p>
-              </CardContent>
-            </Card>
+            {features.map((feature) => (
+              <Card
+                key={feature.title}
+                className="border-2 group hover:border-my-primary"
+              >
+                <CardHeader className="space-y-4">
+                  <span className="bg-my-primary/20 text-my-primary w-fit p-4 rounded-2xl group-hover:bg-my-primary/40">
+                    {feature.icon}
+                  </span>
+                  <h3 className="text-2xl font-bold">{feature.title}</h3>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-lg">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
