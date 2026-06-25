@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "./ui/button";
 
 export default function Navbar() {
   return (
@@ -12,9 +11,14 @@ export default function Navbar() {
           CareerHub
         </Link>
 
-        <div className="space-x-2">
-          <Button variant="ghost">Login</Button>
-          <Button>Daftar Gratis</Button>
+        <div className="space-x-4">
+          <Link href="/login">Login</Link>
+          <Link
+            href="/signup"
+            className="bg-my-primary text-white py-2 px-4 rounded-lg"
+          >
+            Daftar Gratis
+          </Link>
         </div>
       </div>
     </nav>
