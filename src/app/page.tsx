@@ -1,6 +1,12 @@
 import JobCarousel from "@/components/job-carousel";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   ArrowRight,
   Award,
@@ -111,6 +117,40 @@ export default function Home() {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="pb-24">
+        <div className="container px-4">
+          <Card className="max-w-4xl mx-auto bg-linear-to-br from-my-primary/20 to-white text-center px-8 py-16 space-y-4">
+            <CardHeader>
+              <CardTitle className="text-3xl font-bold tracking-wide">
+                Siap untuk Mengubah{" "}
+                <span className="text-my-primary">Karir Anda</span>?
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-xl">
+                Bergabunglah dengan ribuan profesional yang telah menemukan
+                pekerjaan impian mereka melalui CareerHub. Jangan lewatkan
+                kesempatan emas ini!
+              </p>
+
+              <div className="mt-4 flex flex-col md:flex-row gap-2">
+                <Button size="lg" className="bg-my-primary w-full md:w-1/2">
+                  Daftar Sekarang
+                </Button>
+                <Button size="lg" variant="ghost" className="w-full md:w-1/2">
+                  Pelajari Lebih Lanjut
+                </Button>
+              </div>
+            </CardContent>
+            <CardFooter>
+              <p className="mx-auto">
+                Gratis selamanya. Tidak perlu kartu kredit.
+              </p>
+            </CardFooter>
+          </Card>
         </div>
       </section>
     </div>
